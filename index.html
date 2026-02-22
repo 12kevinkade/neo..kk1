@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO BANK | Beyond Banking</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-container">
+        <div class="glass-panel" id="login-panel">
+            <h1>NEO BANK</h1>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Welcome back, please login</p>
+
+            <div class="input-group">
+                <label>Account or Card Number</label>
+                <input type="text" id="login-identifier" placeholder="Enter number..." required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+
+            <button class="btn btn-primary" onclick="login()">Sign In</button>
+            <p class="toggle-auth">Don't have an account? <span onclick="toggleAuth(true)">Sign Up</span></p>
+        </div>
+
+        <div class="glass-panel hidden" id="signup-panel">
+            <h1>JOIN NEO</h1>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Sign up with your bank details
+            </p>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" placeholder="John Doe" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="signup-email" placeholder="john@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Account Number</label>
+                <input type="text" id="signup-account" placeholder="10 digits" required>
+            </div>
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="text" id="signup-card" placeholder="16 digits" required>
+            </div>
+            <div class="input-group">
+                <label>PIN</label>
+                <input type="password" id="signup-pin" placeholder="4 digits" required maxlength="4">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="signup-password" placeholder="Create password" required>
+            </div>
+
+            <button class="btn btn-primary" onclick="signup()">Create Account</button>
+            <p class="toggle-auth">Already have an account? <span onclick="toggleAuth(false)">Login</span></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="dashboard-container hidden">
+        <header
+            style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="margin: 0;">NEO BANK</h2>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span id="user-name">Loading...</span>
+                <button class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto;"
+                    onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="card-info">
+                <div>
+                    <p style="color: var(--text-muted)">Current Balance</p>
+                    <div class="balance-amount">$<span id="user-balance">0.00</span></div>
+                </div>
+                <div style="text-align: right;">
+                    <p id="user-account-num" style="font-family: monospace; letter-spacing: 2px;">XXXX XXXX XXXX 0000
+                    </p>
+                    <p style="color: var(--text-muted)">Checking Account</p>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="max-width: none; padding: 2rem;">
+                <h3>Account Profile</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Full Name</p>
+                        <p id="profile-name">---</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Email Address</p>
+                        <p id="profile-email">---</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Account Number</p>
+                        <p id="profile-acc">---</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Linked Card</p>
+                        <p id="profile-card">---</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transfer-form">
+                <h3>Money Transfer</h3>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1.5rem;">Secure 2FA Transfer to
+                    Any Account</p>
+
+                <div class="input-group">
+                    <label>Transfer Type</label>
+                    <select id="transfer-type"
+                        style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                        <option value="Bank">To Other Bank Account</option>
+                        <option value="Mobile">To Mobile Money</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Recipient Detail (Acc/Phone)</label>
+                    <input type="text" id="transfer-target" placeholder="Recipient identity...">
+                </div>
+                <div class="input-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="transfer-amount" placeholder="0.00">
+                </div>
+
+                <button class="btn btn-primary" onclick="requestTransfer()">Send Money</button>
+            </div>
+
+            <div class="transaction-list">
+                <h3>Recent Transactions</h3>
+                <div id="tx-container">
+                    <!-- Transactions will be injected here -->
+                    <p style="text-align: center; color: var(--text-muted); margin-top: 1rem;">No transactions yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2FA Modal -->
+    <div id="2fa-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="font-size: 1.5rem;">Two-Factor Verification</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">We've sent a 6-digit code to
+                your phone. Check server console for mock OTP.</p>
+
+            <div class="input-group">
+                <label>Verification Code</label>
+                <input type="text" id="otp-input" placeholder="000000" maxlength="6"
+                    style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
+            </div>
+
+            <button class="btn btn-primary" onclick="confirmTransfer()">Verify & Complete</button>
+            <button class="btn" style="margin-top: 1rem; background: transparent; border: 1px solid var(--text-muted);"
+                onclick="close2FA()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
